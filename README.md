@@ -1,5 +1,5 @@
-# Dependencies Debian
-```
-librust-libz-sys-dev
-libzstd-dev (maybe)
-```
+-sys library for libhttrack.
+
+Note, original project does not endorse this one.
+
+WARNING: Not yet tested.

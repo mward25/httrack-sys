@@ -47,9 +47,9 @@ fn main() {
         // "src/httrack/libtest/callbacks-example-baselinks.c",
         // "src/httrack/tools/httrack-launcher.c",
         "src/httrack/src/htsbacktrace.c",
-        "src/httrack/src/httrack.c",
-        "src/httrack/src/htsweb.c",
-        "src/httrack/src/htsserver.c",
+        // "src/httrack/src/httrack.c",
+        // "src/httrack/src/htsweb.c",
+        // "src/httrack/src/htsserver.c",
         "src/httrack/src/md5.c",
         "src/httrack/src/htssniff.c",
         "src/httrack/src/htsescape.c",
@@ -112,7 +112,7 @@ fn main() {
         "src/httrack/src/htscore.c",
         "src/httrack/src/proxy/store.c",
         "src/httrack/src/proxy/proxytrack.c",
-        "src/httrack/src/proxy/main.c",
+        // "src/httrack/src/proxy/main.c",
         // "src/httrack/src/minizip/iowin32.c",
         "src/httrack/src/minizip/zip.c",
         "src/httrack/src/minizip/unzip.c",
@@ -132,6 +132,12 @@ fn main() {
     } else {
         println!("cargo:rustc-link-lib=pthread");
         println!("cargo:rustc-link-lib=dl");
+        println!("cargo:rustc-link-lib=z");
+        println!("cargo:rustc-link-lib=zstd");
+        println!("cargo:rustc-link-lib=brotlidec");
+        println!("cargo:rustc-link-lib=brotlicommon");
+        println!("cargo:rustc-link-lib=ssl");
+        println!("cargo:rustc-link-lib=crypto");
     }
     if std::env::var("HTTRACK_SYS_SKIP_BUILD").is_ok() {
         // Use an already-built/system library instead.
