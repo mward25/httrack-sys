@@ -3,9 +3,14 @@ name = "httrack-sys"
 version = "0.1.0"
 edition = "2024"
 links = "libhttrack"
+license-file="LICENSE"
 
-# [dependencies]
-# cc = "1.14.0"
+[dependencies]
+libz-sys = "1.1.33"
+openssl-sys = "0.9"
+zstd-sys = "2.2.0"
+libc = "0.2.191"
+brotli-sys = "0.3.2"
 
 [build-dependencies]
 cc = "1.14.0"
