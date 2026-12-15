@@ -1,0 +1,12 @@
+[package]
+name = "httrack-sys"
+version = "0.1.0"
+edition = "2024"
+links = "libhttrack"
+
+# [dependencies]
+# cc = "1.14.0"
+
+[build-dependencies]
+cc = "1.14.0"
+bindgen = "0.73.2"

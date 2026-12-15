@@ -1,0 +1,20 @@
+# Rust build output
+/target
+
+# HTTrack generated build artifacts (keep source files tracked)
+src/httrack/config.log
+src/httrack/config.status
+src/httrack/stamp-h1
+src/httrack/stamp-h2
+src/httrack/libtool
+src/httrack/src/.deps/
+src/httrack/src/.libs/
+src/httrack/src/*.o
+src/httrack/src/*.lo
+src/httrack/src/*.la
+src/httrack/src/*.a
+src/httrack/src/*.so
+src/httrack/src/*.so.*
+src/httrack/src/*.dylib
+src/httrack/src/*.dll
+src/httrack/src/*.exe

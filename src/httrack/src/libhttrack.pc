@@ -1,0 +1,18 @@
+prefix=/usr/local
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: libhttrack
+Description: HTTrack Website Copier engine
+URL: https://www.httrack.com/
+Version: 3.50.5
+# Flat, as the installed headers and the libtest examples include each other; same
+# flags libtest itself builds with. config.h, not these, carries the ABI gating.
+# The last one carries its own leading space, and is empty on most builds.
+Cflags: -I${includedir}/httrack -DINET6 -D_FILE_OFFSET_BITS=64 -D_LARGEFILE_SOURCE -D_LARGEFILE64_SOURCE
+# Carries its own leading space, and is empty wherever configure gates the rpath off (#978).
+Libs: -L${libdir} -lhttrack -Wl,-rpath,${libdir}
+# Ordered for an archive link: a library ahead of the ones it uses.
+Requires.private: openssl libbrotlidec libzstd
+Libs.private:  -lz  -lpthread -ldl  
