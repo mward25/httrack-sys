@@ -133,24 +133,32 @@ fn main() {
         println!("cargo:rustc-link-lib=pthread");
         println!("cargo:rustc-link-lib=dl");
     }
-    let mut builder = cc::Build::new();
-
-    // Link deps.
-    for var in [
-        "DEP_Z_INCLUDE",
-        "DEP_ZSTD_INCLUDE",
-        "DEP_OPENSSL_INCLUDE",
-        "DEP_BROTLI_INCLUDE"
-    ] {
-        if let Ok(path) = std::env::var(var) {
-            builder.include(path);
+    if std::env::var("HTTRACK_SYS_SKIP_BUILD").is_ok() {
+        // Use an already-built/system library instead.
+        println!("cargo:rustc-link-lib=httrack");
+        if let Ok(dir) = std::env::var("HTTRACK_LIB_DIR") {
+            println!("cargo:rustc-link-search=native={dir}");
         }
+    } else {
+        let mut builder = cc::Build::new();
+
+        // Link deps.
+        for var in [
+            "DEP_Z_INCLUDE",
+            "DEP_ZSTD_INCLUDE",
+            "DEP_OPENSSL_INCLUDE",
+            "DEP_BROTLI_INCLUDE"
+        ] {
+            if let Ok(path) = std::env::var(var) {
+                builder.include(path);
+            }
+        }
+
+
+        builder.files(files)
+            .includes(&include_dirs)
+            .compile("httrack");
     }
-
-
-    builder.files(files)
-        .includes(&include_dirs)
-        .compile("httrack");
 
     let mut bindings = bindgen::Builder::default();
     for dir in include_dirs {
