@@ -1,5 +1,4 @@
--sys library for libhttrack.
+-sys library for libhttrack & rust.
 
-Note, original project does not endorse this one.
+Used in [dvdocs](https://github.com/mward25/dvdocs) for cloning.
 
-WARNING: Not yet tested.
