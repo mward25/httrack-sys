@@ -4,6 +4,9 @@ version = "3.50.5"
 edition = "2024"
 links = "libhttrack"
 license-file="LICENSE"
+readme="README.md"
+repository="https://github.com/mward25/httrack-sys"
+description="Rust bindings for libhttrack."
 
 [dependencies]
 libz-sys = "1.1.33"
