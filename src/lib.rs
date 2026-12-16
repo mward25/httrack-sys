@@ -24,6 +24,7 @@ pub fn run_hts_cli(args: &Vec<CString>) {
     argv.push(std::ptr::null_mut());
 
     unsafe {
+        hts_init();
         hts_main((argv.len() - 1) as i32, argv.as_mut_ptr());
     }
 
