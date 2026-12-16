@@ -2,7 +2,28 @@
 #![allow(non_camel_case_types)]
 #![allow(non_snake_case)]
 
+use std::ffi::CString;
+
 include!(concat!(env!("OUT_DIR"), "/bindings.rs"));
+
+pub fn run_hts_cli(args: &Vec<CString>) {
+    // Keep the program name and all caller-provided strings alive for the
+    // duration of the FFI call. Dropping a CString before hts_main runs
+    // leaves dangling pointers in argv.
+    let arg0 = CString::new("httrack").unwrap();
+    let mut argv: Vec<*mut i8> = Vec::with_capacity(args.len() + 2);
+    argv.push(arg0.as_ptr().cast_mut());
+    for arg in args {
+        argv.push(arg.as_c_str().as_ptr().cast_mut());
+    }
+    argv.push(std::ptr::null_mut());
+
+    unsafe {
+        hts_main((argv.len() - 1) as i32, argv.as_mut_ptr());
+    }
+
+    // arg0 and argv are dropped here, after hts_main has returned.
+}
 
 #[cfg(test)]
 mod tests {
@@ -24,4 +45,24 @@ mod tests {
             assert!(!text.is_empty());
         }
     }
+
+    #[test]
+    fn libhttrack_runs_cli() {
+        run_hts_cli(&vec![CString::new("-#h").unwrap()]);
+    }
+
+    #[test]
+    fn libhttrack_clones_example() {
+        let tmp_dir = std::env::temp_dir().join("libhttrack_clones_example/");
+        std::fs::create_dir_all(&tmp_dir).expect("Should create");
+        run_hts_cli(&vec![
+            CString::new("https://www.example.com").unwrap(),
+            CString::new("-w").unwrap(),
+            CString::new("--quiet").unwrap(),
+            CString::new("--path").unwrap(),
+            CString::new(tmp_dir.to_str().unwrap()).unwrap(),
+        ]);
+        std::fs::remove_dir_all(&tmp_dir).expect("Should remove");
+    }
+
 }

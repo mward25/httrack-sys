@@ -14,4 +14,4 @@ brotli-sys = "0.3.2"
 
 [build-dependencies]
 cc = "1.14.0"
-bindgen = "*"
+bindgen = "0.73.2"
