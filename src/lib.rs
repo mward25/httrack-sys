@@ -2,6 +2,11 @@
 #![allow(non_camel_case_types)]
 #![allow(non_snake_case)]
 
+extern crate openssl_sys as _;
+extern crate libz_sys as _;
+extern crate zstd_sys as _;
+extern crate brotli_sys as _;
+
 use std::ffi::CString;
 
 include!(concat!(env!("OUT_DIR"), "/bindings.rs"));

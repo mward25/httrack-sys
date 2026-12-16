@@ -136,6 +136,8 @@ fn main() {
         println!("cargo:rustc-link-lib=zstd");
         println!("cargo:rustc-link-lib=brotlidec");
         println!("cargo:rustc-link-lib=brotlicommon");
+        println!("cargo:rustc-link-search=native=/usr/lib");
+        println!("cargo:rustc-link-search=native=/usr/lib/x86_64-linux-gnu");
         println!("cargo:rustc-link-lib=ssl");
         println!("cargo:rustc-link-lib=crypto");
     }
